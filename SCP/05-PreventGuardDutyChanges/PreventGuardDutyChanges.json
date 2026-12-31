@@ -1,0 +1,37 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "denyguardduty",
+            "Effect": "Deny",
+            "Action": [
+                "guardduty:DeleteDetector",
+                "guardduty:UpdateDetector",
+                "guardduty:UpdateMemberDetectors",
+                "guardduty:UpdateOrganizationConfiguration",
+                "guardduty:DisassociateFromAdministratorAccount",
+                "guardduty:DisassociateFromMasterAccount",
+                "guardduty:DisassociateMembers",
+                "guardduty:DeleteMembers",
+                "guardduty:StopMonitoringMembers",
+                "guardduty:CreateFilter",
+                "guardduty:UpdateFilter",
+                "guardduty:CreateIPSet",
+                "guardduty:UpdateIPSet",
+                "guardduty:DeleteThreatIntelSet",
+                "guardduty:UpdateThreatIntelSet",
+                "guardduty:DeletePublishingDestination",
+                "guardduty:UpdatePublishingDestination"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "ArnNotLike": {
+                    "aws:PrincipalArn": [
+                        "arn:aws:iam::123456789012:role/aws-reserved/sso.amazonaws.com/sa-east-1/xxx",
+                        "arn:aws:iam::123456789012:user/xxx"
+                    ]
+                }
+            }
+        }
+    ]
+}
